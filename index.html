@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172B3A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="preload" href="/src/assets/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="description" content="Edaura International connects students and working professionals with global education opportunities, flexible learning pathways and dedicated student support across India and the UAE." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Edaura International" />
+    <meta property="og:title" content="Edaura International — Your Future Has No Borders" />
+    <meta property="og:description" content="Global education opportunities, flexible learning pathways and dedicated student support across India and the UAE." />
+    <meta property="og:image" content="/images/hero/og-edaura.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Enables motion-safe reveal styles before paint. If JS is unavailable,
+      // all content stays visible.
+      document.documentElement.classList.add('js')
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('reduce-motion')
+      }
+    </script>
+    <title>Edaura International — Your Future Has No Borders</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

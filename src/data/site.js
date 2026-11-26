@@ -1,0 +1,185 @@
+export const navLinks = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Study Abroad', to: '/study-abroad' },
+  { label: 'Academy', to: '/academy' },
+  { label: 'Edaura Plus', to: '/edaura-plus' },
+]
+
+export const secondaryLinks = [
+  { label: 'Credit Transfer', to: '/credit-transfer', description: 'UG, PG and BTech credit transfer pathways' },
+  { label: 'University Associations', to: '/universities', description: '22+ relationships across India' },
+  { label: 'Student Stories', to: '/stories', description: 'Student experiences, coming soon' },
+]
+
+export const allLinks = [
+  ...navLinks,
+  { label: 'Credit Transfer', to: '/credit-transfer' },
+  { label: 'Universities', to: '/universities' },
+  { label: 'Student Stories', to: '/stories' },
+]
+
+export const stats = [
+  { value: 2023, label: 'Established', note: 'The Edaura group began', plain: true },
+  { value: 22, suffix: '+', label: 'University relationships in India', note: 'Across our academic network' },
+  { value: 2000, suffix: '+', label: 'Enrolments in 2025–2026', note: 'Students and professionals supported', separator: true },
+]
+
+export const brands = [
+  {
+    name: 'Edaura International',
+    category: 'Overseas Education',
+    copy: 'Helping students explore international higher education opportunities with considered guidance from first question to first day.',
+    cta: 'Explore Study Abroad',
+    to: '/study-abroad',
+    image: 'campus-quad',
+  },
+  {
+    name: 'Edaura Academy',
+    category: 'Flexible Learning',
+    copy: 'Flexible academic pathways for working professionals and students balancing study with work and life.',
+    cta: 'Explore Academy',
+    to: '/academy',
+    image: 'student-online',
+  },
+  {
+    name: 'Edaura Plus',
+    category: 'Student Assistance',
+    copy: 'Essential support beyond the classroom — education loans, forex, travel tickets and insurance guidance.',
+    cta: 'Explore Student Support',
+    to: '/edaura-plus',
+    image: 'travel-plane',
+  },
+]
+
+export const programs = [
+  { name: 'Diploma Courses', copy: 'Focused, practical study built around defined academic outcomes.' },
+  { name: 'Advanced Diploma Courses', copy: 'Deeper specialisation for learners building on prior study.' },
+  { name: 'Degree Courses', copy: 'Structured degree routes for learners progressing through higher education.' },
+  { name: 'B.Voc Courses', copy: 'Vocational degree pathways combining applied skills with academic progression.' },
+  { name: 'Undergraduate Pathways', copy: 'Entry and progression options at the start of a higher education journey.' },
+  { name: 'Postgraduate Pathways', copy: 'Advanced study routes for graduates and working professionals.' },
+]
+
+export const services = [
+  {
+    title: 'Education Loan Support',
+    copy: 'Guidance on education finance options and documentation, with support through the lender’s assessment process.',
+    icon: 'landmark',
+    image: 'assistance-finance',
+    imageAlt: 'Education finance documents and a calculator',
+  },
+  {
+    title: 'Forex Assistance',
+    copy: 'Help understanding foreign exchange requirements for tuition, living costs and travel.',
+    icon: 'banknote',
+    image: 'assistance-currency',
+    imageAlt: 'International currency notes',
+  },
+  {
+    title: 'Travel Tickets',
+    copy: 'Practical support with student travel planning and ticketing for the journey ahead.',
+    icon: 'plane',
+    image: 'travel-departure',
+    imageAlt: 'An airport terminal at sunset',
+  },
+  {
+    title: 'Insurance Assistance',
+    copy: 'Guidance on student insurance options so you can prepare for time abroad with confidence.',
+    icon: 'shield',
+    image: 'assistance-insurance',
+    imageAlt: 'Financial paperwork and a calculator',
+  },
+]
+
+export const testimonials = [
+  {
+    quote:
+      'A verified student story will be published here once it has been approved by the student and the Edaura team.',
+    name: 'Student story one',
+    detail: 'Programme and university details to be confirmed',
+    image: 'student-01',
+  },
+  {
+    quote:
+      'This space is reserved for a genuine account of studying abroad with Edaura International.',
+    name: 'Student story two',
+    detail: 'Programme and university details to be confirmed',
+    image: 'student-02',
+  },
+  {
+    quote:
+      'Client-approved feedback from an Edaura Academy learner will appear here.',
+    name: 'Student story three',
+    detail: 'Programme and university details to be confirmed',
+    image: 'student-03',
+  },
+  {
+    quote:
+      'Approved reflections from an Edaura Plus support recipient will appear here.',
+    name: 'Student story four',
+    detail: 'Programme and university details to be confirmed',
+    image: 'student-04',
+  },
+]
+
+export const galleryItems = [
+  {
+    image: 'students-lawn',
+    title: 'A place to begin',
+    caption: 'Representative student imagery',
+    alt: 'Students sitting together on a campus lawn',
+  },
+  {
+    image: 'students-talking',
+    title: 'New perspectives',
+    caption: 'Representative student imagery',
+    alt: 'Students in conversation around a table',
+  },
+  {
+    image: 'travel-backpacker',
+    title: 'A wider horizon',
+    caption: 'Representative travel imagery',
+    alt: 'A traveller with a backpack overlooking a mountain lake',
+  },
+  {
+    image: 'travel-departure',
+    title: 'The journey over',
+    caption: 'Representative travel imagery',
+    alt: 'An airport terminal at sunset',
+  },
+  {
+    image: 'campus-main',
+    title: 'Room to grow',
+    caption: 'Representative campus imagery',
+    alt: 'A university campus building and lawn',
+  },
+  {
+    image: 'students-graduation',
+    title: 'The next chapter',
+    caption: 'Representative graduation imagery',
+    alt: 'Graduates celebrating together',
+  },
+]
+
+export const contactPlaceholders = {
+  email: 'Email address to be confirmed',
+  phone: 'Phone number to be confirmed',
+  address: 'India and UAE office addresses to be confirmed',
+  hours: 'Consultation hours to be confirmed',
+}
+
+// Verified direct contact channels; set once official WhatsApp URL and email are confirmed.
+export const contactChannels = {
+  whatsappUrl: '',
+  email: '',
+}
+
+export const interestOptions = [
+  'Study Abroad',
+  'Edaura Academy',
+  'Credit Transfer',
+  'Edaura Plus',
+  'University Associations',
+  'General Enquiry',
+]
