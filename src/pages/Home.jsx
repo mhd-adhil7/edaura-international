@@ -6,7 +6,6 @@ import Brands from '../components/home/Brands'
 import StudyAbroadBand from '../components/home/StudyAbroadBand'
 import AcademyPreview from '../components/home/AcademyPreview'
 import PlusPreview from '../components/home/PlusPreview'
-import UniversitiesPreview from '../components/home/UniversitiesPreview'
 import CTASection from '../components/CTASection'
 import '../styles/home.css'
 
@@ -24,7 +23,6 @@ export default function Home() {
       <StudyAbroadBand />
       <AcademyPreview />
       <PlusPreview />
-      <UniversitiesPreview />
       <CTASection
         image="campus-hall"
         imageAlt="A tiered university lecture theatre"
