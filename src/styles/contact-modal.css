@@ -304,6 +304,18 @@
   color: var(--gold-ink);
 }
 
+.form-status a {
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+.form-status a:hover {
+  color: var(--gold-ink);
+}
+
 /* Buttons that open the modal, styled as the links they replace */
 button.link-arrow {
   font-family: inherit;

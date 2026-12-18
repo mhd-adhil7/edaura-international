@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { Mail, MapPin, Phone, Clock } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import Logo from './Logo'
-import { contactPlaceholders } from '../data/site'
+import { officeDetails } from '../data/site'
 import { company } from '../data/approved'
 import { useContactModal } from '../context/ContactModalContext'
 import { gsap, prefersReducedMotion } from '../utils/motion'
@@ -20,6 +20,22 @@ const more = [
   { label: 'University Associations', to: '/universities' },
   { label: 'Student Stories', to: '/stories' },
 ]
+
+function OfficeAddress() {
+  return (
+    <address className="footer-office">
+      <span className="footer-office__name">{officeDetails.name}</span>
+      <span className="footer-office__address">
+        <MapPin size={15} strokeWidth={1.5} aria-hidden="true" />
+        <span>
+          {officeDetails.addressLines.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </span>
+      </span>
+    </address>
+  )
+}
 
 export default function Footer({ home = false }) {
   const ref = useRef(null)
@@ -130,27 +146,10 @@ export default function Footer({ home = false }) {
           </nav>
 
           <div className="footer-col footer-reveal">
-            <h2>Get in touch</h2>
+            <h2>Office Details</h2>
+            <OfficeAddress />
             {home ? (
               <>
-                <div className="footer-contact">
-                  <span className="footer-contact__item">
-                    <Mail size={14} strokeWidth={1.5} aria-hidden="true" />
-                    {contactPlaceholders.email}
-                  </span>
-                  <span className="footer-contact__item">
-                    <Phone size={14} strokeWidth={1.5} aria-hidden="true" />
-                    {contactPlaceholders.phone}
-                  </span>
-                  <span className="footer-contact__item">
-                    <MapPin size={14} strokeWidth={1.5} aria-hidden="true" />
-                    {contactPlaceholders.address}
-                  </span>
-                  <span className="footer-contact__item">
-                    <Clock size={14} strokeWidth={1.5} aria-hidden="true" />
-                    {contactPlaceholders.hours}
-                  </span>
-                </div>
                 <div className="footer-social" aria-label="Social profiles pending approval">
                   <span>Instagram — soon</span>
                   <span>LinkedIn — soon</span>

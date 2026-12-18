@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { CheckCircle2, X } from 'lucide-react'
 import { Button } from './Buttons'
 import Mark from './Mark'
-import { interestOptions } from '../data/site'
+import { buildWhatsAppUrl, contactChannels, interestOptions } from '../data/site'
 import { useContactModal } from '../context/ContactModalContext'
 import { useLenis } from '../hooks/useSmoothScroll'
 import dreamingSkylineImg from '../assets/Dreaming Beyond the Skyline.png'
@@ -43,6 +43,35 @@ function validate(values, selectedInterest) {
   return errors
 }
 
+function buildEnquiryMessage(values, subject) {
+  return [
+    'Hello Edaura International,',
+    '',
+    'I would like to make an enquiry.',
+    '',
+    `Name: ${values.name.trim()}`,
+    `Email: ${values.email.trim()}`,
+    `Phone: ${values.phone.trim()}`,
+    `Subject: ${subject}`,
+    '',
+    'Message:',
+    values.message.trim(),
+    '',
+    'Thank you.',
+  ].join('\n')
+}
+
+// Opens the chat in a new tab (WhatsApp Web on desktop, the app on mobile).
+// If the browser blocks the new tab, the current tab goes to WhatsApp instead.
+function openWhatsApp(url) {
+  const win = window.open(url, '_blank')
+  if (win) {
+    win.opener = null
+  } else {
+    window.location.assign(url)
+  }
+}
+
 function getFocusableElements(container) {
   if (!container) return []
   return Array.from(
@@ -57,7 +86,7 @@ export default function ContactModal() {
   const lenisRef = useLenis()
   const [values, setValues] = useState(emptyValues)
   const [errors, setErrors] = useState({})
-  const [submitted, setSubmitted] = useState(false)
+  const [whatsappLink, setWhatsappLink] = useState(null)
   const dialogRef = useRef(null)
   const nameInputRef = useRef(null)
   const statusRef = useRef(null)
@@ -67,7 +96,7 @@ export default function ContactModal() {
 
   const handleClose = useCallback(() => {
     setErrors({})
-    setSubmitted(false)
+    setWhatsappLink(null)
     setValues((current) => ({ ...current, interest: null }))
     closeContactModal()
   }, [closeContactModal])
@@ -145,7 +174,7 @@ export default function ContactModal() {
   const updateField = (field) => (event) => {
     const nextValue = event.target.value
     setValues((current) => ({ ...current, [field]: nextValue }))
-    setSubmitted(false)
+    setWhatsappLink(null)
     if (errors[field]) {
       setErrors((current) => ({ ...current, [field]: undefined }))
     }
@@ -158,12 +187,17 @@ export default function ContactModal() {
 
     const firstError = Object.keys(nextErrors)[0]
     if (firstError) {
-      setSubmitted(false)
+      setWhatsappLink(null)
       document.getElementById(`modal-contact-${firstError}`)?.focus()
       return
     }
 
-    setSubmitted(true)
+    const url = buildWhatsAppUrl(buildEnquiryMessage(values, selectedInterest))
+    openWhatsApp(url)
+
+    // The details now live in WhatsApp; clear the form and keep a link back.
+    setValues(emptyValues)
+    setWhatsappLink(url)
     window.requestAnimationFrame(() => statusRef.current?.focus())
   }
 
@@ -350,11 +384,12 @@ export default function ContactModal() {
             <div className="contact-modal__submit-row">
               <Button type="submit">Send Message</Button>
               <p className="contact-modal__preview-note">
-                Preview only — no message is sent without backend integration.
+                Opens WhatsApp ({contactChannels.whatsappDisplay}) with your details filled in.
+                Review the message, then press Send in WhatsApp.
               </p>
             </div>
 
-            {submitted ? (
+            {whatsappLink ? (
               <div
                 ref={statusRef}
                 tabIndex={-1}
@@ -365,9 +400,11 @@ export default function ContactModal() {
                 <div className="form-status form-status--success">
                   <CheckCircle2 size={18} strokeWidth={1.6} aria-hidden="true" />
                   <p>
-                    <strong>Your enquiry has been validated locally.</strong> This is a front-end
-                    preview with no server submission endpoint connected yet, so nothing has been
-                    sent.
+                    <strong>WhatsApp has opened with your enquiry.</strong> Your message is not
+                    sent until you press Send in WhatsApp.{' '}
+                    <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                      WhatsApp didn’t open? Open it here
+                    </a>
                   </p>
                 </div>
               </div>

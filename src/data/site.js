@@ -201,17 +201,29 @@ export const galleryItems = [
   },
 ]
 
-export const contactPlaceholders = {
-  email: 'Email address to be confirmed',
-  phone: 'Phone number to be confirmed',
-  address: 'India and UAE office addresses to be confirmed',
-  hours: 'Consultation hours to be confirmed',
+// Confirmed office address. Email, phone and consultation hours are not yet
+// confirmed, so they are intentionally not published.
+export const officeDetails = {
+  name: 'Edaura International',
+  addressLines: [
+    'Jubilee Junction, Calicut - Palakkad Highway',
+    'Perinthalmanna, Malappuram, Kerala',
+    'PIN: 679321',
+  ],
 }
 
-// Verified direct contact channels; set once official WhatsApp URL and email are confirmed.
+// Verified direct contact channels. Email stays empty until it is confirmed.
 export const contactChannels = {
-  whatsappUrl: '',
+  whatsappNumber: '919567461624',
+  whatsappDisplay: '+91 9567461624',
+  whatsappUrl: 'https://wa.me/919567461624',
   email: '',
+}
+
+// Builds a wa.me link with a pre-filled message. WhatsApp opens the chat with
+// the text ready; nothing is sent until the visitor presses Send.
+export function buildWhatsAppUrl(message) {
+  return `https://wa.me/${contactChannels.whatsappNumber}?text=${encodeURIComponent(message)}`
 }
 
 export const interestOptions = [
