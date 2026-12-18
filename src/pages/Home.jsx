@@ -3,10 +3,11 @@ import Hero from '../components/home/Hero'
 import Stats from '../components/home/Stats'
 import AboutIntro from '../components/home/AboutIntro'
 import Brands from '../components/home/Brands'
-import StudyAbroadBand from '../components/home/StudyAbroadBand'
-import AcademyPreview from '../components/home/AcademyPreview'
+import DestinationShowcase from '../components/home/DestinationShowcase'
+import TrendingCourses from '../components/home/TrendingCourses'
 import PlusPreview from '../components/home/PlusPreview'
 import CTASection from '../components/CTASection'
+import Mark from '../components/Mark'
 import '../styles/home.css'
 
 export default function Home() {
@@ -20,10 +21,11 @@ export default function Home() {
       <Stats />
       <AboutIntro />
       <Brands />
-      <StudyAbroadBand />
-      <AcademyPreview />
+      <DestinationShowcase />
+      <TrendingCourses />
       <PlusPreview />
       <CTASection
+        title={['Your Next Chapter', <>Starts <Mark>Here.</Mark></>]}
         image="campus-hall"
         imageAlt="A tiered university lecture theatre"
       />

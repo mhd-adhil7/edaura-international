@@ -4,9 +4,8 @@ import { SmoothScrollProvider } from './hooks/useSmoothScroll'
 import { ContactModalProvider, useContactModal } from './context/ContactModalContext'
 import Layout from './components/Layout'
 import Home from './pages/Home'
+import './styles/chrome.css'
 import './styles/pages.css'
-import './styles/editorial.css'
-import './styles/inner-pages.css'
 
 const About = lazy(() => import('./pages/About'))
 const StudyAbroad = lazy(() => import('./pages/StudyAbroad'))

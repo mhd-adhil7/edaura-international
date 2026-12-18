@@ -53,13 +53,52 @@ export const brands = [
 ]
 
 export const programs = [
-  { name: 'Diploma Courses', copy: 'Focused, practical study built around defined academic outcomes.' },
-  { name: 'Advanced Diploma Courses', copy: 'Deeper specialisation for learners building on prior study.' },
-  { name: 'Degree Courses', copy: 'Structured degree routes for learners progressing through higher education.' },
-  { name: 'B.Voc Courses', copy: 'Vocational degree pathways combining applied skills with academic progression.' },
-  { name: 'Undergraduate Pathways', copy: 'Entry and progression options at the start of a higher education journey.' },
-  { name: 'Postgraduate Pathways', copy: 'Advanced study routes for graduates and working professionals.' },
+  { name: 'Diploma Courses', copy: 'Focused, practical study built around defined academic outcomes.', image: 'academy-study', imageAlt: 'Study notes beside a laptop' },
+  { name: 'Advanced Diploma Courses', copy: 'Deeper specialisation for learners building on prior study.', image: 'academy-professional', imageAlt: 'Professionals studying together with laptops and notes' },
+  { name: 'Degree Courses', copy: 'Structured degree routes for learners progressing through higher education.', image: 'students-classroom', imageAlt: 'Students attending a lecture in a modern classroom' },
+  { name: 'B.Voc Courses', copy: 'Vocational degree pathways combining applied skills with academic progression.', image: 'students-collaboration', imageAlt: 'Students collaborating around a table with laptops' },
+  { name: 'Undergraduate Pathways', copy: 'Entry and progression options at the start of a higher education journey.', image: 'campus-quad', imageAlt: 'Students walking across a campus quadrangle' },
+  { name: 'Postgraduate Pathways', copy: 'Advanced study routes for graduates and working professionals.', image: 'campus-library', imageAlt: 'A bright university library with tall bookshelves' },
 ]
+
+// Home "Edaura Academy" section: the six programme categories grouped into tabs.
+export const programTabs = [
+  { id: 'diploma', label: 'Diploma Courses', programs: ['Diploma Courses', 'Advanced Diploma Courses'] },
+  { id: 'degree', label: 'Degree Courses', programs: ['Degree Courses', 'B.Voc Courses'] },
+  { id: 'pathways', label: 'UG & PG Pathways', programs: ['Undergraduate Pathways', 'Postgraduate Pathways'] },
+]
+
+// Home "Study abroad" showcase. The four journey steps are the floating image
+// cards. Destination countries are not yet approved by Edaura (see
+// .qa/CLIENT_CONTENT_REQUIRED.md); once supplied, they can replace these titles.
+export const studySteps = [
+  {
+    title: 'Discover your direction',
+    copy: 'Start with your goals, academic background and the kind of experience you want.',
+    image: 'travel-backpacker',
+  },
+  {
+    title: 'Shortlist the right fit',
+    copy: 'Explore options that align with your profile, priorities and budget.',
+    image: 'campus-main',
+  },
+  {
+    title: 'Prepare with clarity',
+    copy: 'Build your application with guidance on documents, timelines and next steps.',
+    image: 'about-consultation',
+  },
+  {
+    title: 'Plan the move',
+    copy: 'Prepare for travel, arrival and the practical details of studying away from home.',
+    image: 'travel-departure',
+  },
+]
+
+// Decorative imagery that extends the drifting showcase columns (no text).
+export const showcaseExtras = {
+  left: ['students-city', 'campus-quad'],
+  right: ['travel-plane', 'students-graduation'],
+}
 
 export const services = [
   {

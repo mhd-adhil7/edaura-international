@@ -3,6 +3,7 @@ import SEO from '../components/SEO'
 import PageHero from '../components/PageHero'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
+import Mark from '../components/Mark'
 import CTASection from '../components/CTASection'
 import { academyDisclaimer, creditPathways, creditTransferDescription } from '../data/approved'
 
@@ -15,7 +16,7 @@ export default function CreditTransfer() {
       <PageHero
         breadcrumb="Credit Transfer"
         eyebrow="Edaura Academy"
-        title={['UG, PG and BTech', <>credit <span className="serif gold">transfer.</span></>]}
+        title={['UG, PG and BTech', <>credit <Mark>transfer.</Mark></>]}
         lead={creditTransferDescription}
         aside="Academic continuation pathways"
         meta={[
@@ -33,27 +34,32 @@ export default function CreditTransfer() {
         <div className="container">
           <SectionHeading
             eyebrow="Pathways"
-            title={['UG, PG and', <>BTech<span className="serif gold">.</span></>]}
+            title={['UG, PG and', <><Mark>BTech.</Mark></>]}
             aside={<p className="body-copy">Academic continuation pathways</p>}
             id="credit-pathways-title"
           />
 
-          <div className="credit-pathways">
+          <ol className="pathways">
             {creditPathways.map((pathway, index) => {
               const Icon = pathwayIcons[index]
               return (
-                <Reveal className="credit-pathway" key={pathway} delay={index * 0.05}>
-                  <div className="credit-pathway__top">
-                    <Icon size={19} strokeWidth={1.4} aria-hidden="true" />
-                    <span>Credit transfer</span>
+                <Reveal as="li" className="pathway" key={pathway} delay={index * 0.07}>
+                  <span className="pathway__icon" aria-hidden="true">
+                    <Icon size={20} strokeWidth={1.5} />
+                  </span>
+                  <span className="pathway__num" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className="pathway__foot">
+                    <span className="pathway__label">Credit transfer</span>
+                    <h3>{pathway}</h3>
                   </div>
-                  <h3>{pathway}</h3>
                 </Reveal>
               )
             })}
-          </div>
+          </ol>
 
-          <Reveal as="div" className="legal-note" delay={0.06} style={{ marginTop: '22px' }}>
+          <Reveal as="div" className="legal-note page-note" delay={0.06}>
             <ShieldAlert size={17} strokeWidth={1.5} aria-hidden="true" />
             <p>{academyDisclaimer}</p>
           </Reveal>
@@ -62,7 +68,7 @@ export default function CreditTransfer() {
 
       <CTASection
         eyebrow="Edaura Academy"
-        title={['Academic continuation', <>pathways<span className="serif gold">.</span></>]}
+        title={['Academic continuation', <><Mark>pathways.</Mark></>]}
         description={creditTransferDescription}
         image="campus-hall"
         imageAlt="A tiered university lecture theatre"

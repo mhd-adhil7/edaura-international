@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import AnimatedHeading from '../AnimatedHeading'
 import { Button } from '../Buttons'
 import Img from '../Img'
+import Mark from '../Mark'
 import { useContactModal } from '../../context/ContactModalContext'
 import { gsap, prefersReducedMotion } from '../../utils/motion'
 
@@ -14,42 +15,38 @@ export default function Hero() {
     if (!root || prefersReducedMotion()) return undefined
 
     const context = gsap.context(() => {
-      const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      timeline
-        .from('[data-hero="eyebrow"]', { y: 12, opacity: 0, duration: 0.55 })
-        .from('[data-hero="lead"]', { y: 18, opacity: 0, duration: 0.65 }, '-=0.25')
-        .from('[data-hero="actions"]', { y: 18, opacity: 0, duration: 0.65 }, '-=0.4')
-        .from('[data-hero="trust"]', { y: 12, opacity: 0, duration: 0.55 }, '-=0.4')
+      gsap
+        .timeline({ defaults: { ease: 'power3.out' } })
+        .from('[data-hero="eyebrow"]', { y: 14, opacity: 0, duration: 0.6 })
+        .from('[data-hero="lead"]', { y: 18, opacity: 0, duration: 0.7 }, 0.45)
+        .from('[data-hero="actions"]', { y: 18, opacity: 0, duration: 0.7 }, 0.55)
+        .from('[data-hero="trust"] > *', { y: 12, opacity: 0, duration: 0.55, stagger: 0.07 }, 0.65)
         .fromTo(
-          '.hero__main',
-          { clipPath: 'inset(0 0 100% 0)' },
-          { clipPath: 'inset(0 0 0% 0)', duration: 1, ease: 'expo.inOut' },
+          '.hero__arch',
+          { clipPath: 'inset(100% 0 0 0 round 999px 999px 32px 32px)' },
+          { clipPath: 'inset(0% 0 0 0 round 999px 999px 32px 32px)', duration: 1.25, ease: 'expo.inOut' },
           0.1,
         )
-        .fromTo(
-          '.hero__main img',
-          { scale: 1.08 },
-          { scale: 1, duration: 1.2, ease: 'expo.out' },
-          0.1,
-        )
+        .fromTo('.hero__arch img', { scale: 1.14 }, { scale: 1, duration: 1.6, ease: 'expo.out' }, 0.1)
         .fromTo(
           '.hero__inset',
-          { clipPath: 'inset(100% 0 0 0)' },
-          { clipPath: 'inset(0% 0 0 0)', duration: 0.9, ease: 'expo.inOut' },
-          0.45,
+          { clipPath: 'inset(0 100% 0 0 round 24px)' },
+          { clipPath: 'inset(0 0% 0 0 round 24px)', duration: 1, ease: 'expo.inOut' },
+          0.6,
         )
-        .from('.hero__stat', { y: 16, opacity: 0, duration: 0.6 }, 0.65)
-        .from('.hero__scroll', { opacity: 0, duration: 0.5 }, 0.8)
+        .from('.hero__chip', { y: 22, opacity: 0, duration: 0.7, stagger: 0.12 }, 0.95)
+        .from('.hero__shape', { scale: 0.85, opacity: 0, duration: 1.2, ease: 'expo.out' }, 0.2)
+        .from('.hero__foot > *', { opacity: 0, y: 10, duration: 0.5, stagger: 0.06 }, 1)
 
-      gsap.to('.hero__main img', {
-        yPercent: 4,
+      gsap.to('.hero__arch img', {
+        yPercent: 6,
         ease: 'none',
-        scrollTrigger: {
-          trigger: root,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.7,
-        },
+        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.6 },
+      })
+      gsap.to('.hero__inset', {
+        yPercent: -14,
+        ease: 'none',
+        scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.6 },
       })
     }, root)
 
@@ -61,7 +58,7 @@ export default function Hero() {
       <div className="container hero__inner">
         <div className="hero__copy">
           <div className="hero__eyebrow" data-hero="eyebrow">
-            <span className="hero__dot" aria-hidden="true" />
+            <span className="hero__eyebrow-mark" aria-hidden="true" />
             <span>International Education Group</span>
             <span className="hero__locations">
               India <span aria-hidden="true">|</span> UAE
@@ -73,12 +70,12 @@ export default function Hero() {
             id="hero-title"
             className="hero__title display"
             trigger="load"
-            delay={0.08}
+            delay={0.12}
             lines={[
               <>Your Future</>,
               <>Has No</>,
               <>
-                <span className="serif gold">Borders.</span>
+                <Mark>Borders.</Mark>
               </>,
             ]}
           />
@@ -98,26 +95,22 @@ export default function Hero() {
             </Button>
           </div>
 
-          <div className="hero__trust" data-hero="trust">
-            <span>Overseas education</span>
-            <span>Flexible learning</span>
-            <span>Student assistance</span>
-          </div>
+          <ul className="hero__trust" data-hero="trust">
+            <li>Overseas education</li>
+            <li>Flexible learning</li>
+            <li>Student assistance</li>
+          </ul>
         </div>
 
         <div className="hero__media">
-          <span className="hero__frame" aria-hidden="true" />
-          <figure className="hero__main">
+          <span className="hero__shape" aria-hidden="true" />
+          <figure className="hero__arch">
             <Img
               name="hero-students"
               alt="Students reading together on a university campus lawn"
               priority
-              sizes="(max-width: 1024px) 88vw, 44vw"
+              sizes="(max-width: 1024px) 80vw, 36vw"
             />
-            <figcaption>
-              <span>India · UAE</span>
-              <span>Guidance that travels with you</span>
-            </figcaption>
           </figure>
 
           <figure className="hero__inset">
@@ -125,16 +118,24 @@ export default function Hero() {
               name="hero-portrait"
               alt="A student wearing a backpack on campus"
               priority
-              sizes="(max-width: 768px) 34vw, 18vw"
+              sizes="(max-width: 768px) 34vw, 16vw"
             />
           </figure>
 
-          <div className="hero__stat">
-            <span className="hero__stat-label">2025–2026</span>
+          <div className="hero__chip hero__chip--stat">
+            <span className="hero__chip-label">2025–2026</span>
             <strong>
               2,000<span>+</span>
             </strong>
-            <span className="hero__stat-caption">enrolments</span>
+            <span className="hero__chip-caption">enrolments</span>
+          </div>
+
+          <div className="hero__chip hero__chip--caption">
+            <span className="dot" aria-hidden="true" />
+            <span>
+              <span className="hero__chip-label">India · UAE</span>
+              <span className="hero__chip-text">Guidance that travels with you</span>
+            </span>
           </div>
 
           <div className="hero__scroll" aria-hidden="true">
@@ -144,10 +145,12 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="container hero__foot">
-        <span>India · UAE</span>
-        <span className="hero__foot-center">Global education, thoughtfully guided.</span>
-        <span>Est. 2023</span>
+      <div className="container">
+        <div className="hero__foot">
+          <span>India · UAE</span>
+          <span className="hero__foot-center">Global education, thoughtfully guided.</span>
+          <span>Est. 2023</span>
+        </div>
       </div>
     </section>
   )

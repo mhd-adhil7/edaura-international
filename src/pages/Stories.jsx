@@ -1,6 +1,8 @@
+import { Quote } from 'lucide-react'
 import SEO from '../components/SEO'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
+import Mark from '../components/Mark'
 import { LinkArrow } from '../components/Buttons'
 import { storyPending } from '../data/approved'
 import { useContactModal } from '../context/ContactModalContext'
@@ -14,7 +16,7 @@ export default function Stories() {
       <PageHero
         breadcrumb="Student Stories"
         eyebrow="Student stories"
-        title={['Genuine student', <>stories<span className="serif gold">.</span></>]}
+        title={['Genuine student', <><Mark>stories.</Mark></>]}
         lead={storyPending}
         aside="No student stories have been published yet."
         meta={[
@@ -25,23 +27,28 @@ export default function Stories() {
         variant="minimal"
       />
 
-      <section className="page-section" aria-labelledby="stories-title">
+      <section className="page-section page-section--tight" aria-labelledby="stories-title">
         <div className="container">
-          <Reveal className="stories-pending__panel">
-            <p className="eyebrow">Student stories</p>
-            <h2 className="h-md" id="stories-title">
-              Genuine student stories
-            </h2>
-            <p className="body-copy">
-              {storyPending} No fictional testimonials, names or portraits have been published.
-            </p>
-            <LinkArrow
-              onClick={(event) =>
-                openContactModal({ subject: 'General Enquiry', triggerEl: event.currentTarget })
-              }
-            >
-              Contact Edaura
-            </LinkArrow>
+          <Reveal className="pending">
+            <span className="pending__mark" aria-hidden="true">
+              <Quote size={26} strokeWidth={1.4} />
+            </span>
+            <div className="pending__copy">
+              <p className="eyebrow">Student stories</p>
+              <h2 className="h-md" id="stories-title">
+                Genuine student stories
+              </h2>
+              <p className="body-copy">
+                {storyPending} No fictional testimonials, names or portraits have been published.
+              </p>
+              <LinkArrow
+                onClick={(event) =>
+                  openContactModal({ subject: 'General Enquiry', triggerEl: event.currentTarget })
+                }
+              >
+                Contact Edaura
+              </LinkArrow>
+            </div>
           </Reveal>
         </div>
       </section>

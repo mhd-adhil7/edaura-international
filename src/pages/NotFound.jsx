@@ -1,5 +1,6 @@
 import SEO from '../components/SEO'
 import Reveal from '../components/Reveal'
+import Mark from '../components/Mark'
 import { Button, LinkArrow } from '../components/Buttons'
 import { useContactModal } from '../context/ContactModalContext'
 
@@ -14,7 +15,7 @@ export default function NotFound() {
           <Reveal className="not-found__copy">
             <p className="eyebrow">Off the map</p>
             <h1 className="display">
-              This path doesn’t <span className="serif gold">exist.</span>
+              This path doesn’t <Mark>exist.</Mark>
             </h1>
             <p className="lead">
               The page you’re looking for may have moved. Return home or contact Edaura.
@@ -27,10 +28,10 @@ export default function NotFound() {
             </div>
           </Reveal>
 
-          <Reveal className="not-found__panel" delay={0.08} aria-hidden="true">
+          <Reveal className="not-found__panel on-dark" delay={0.08} aria-hidden="true">
             <div className="not-found__panel-top">
               <span className="not-found__panel-label">Error / 404</span>
-              <span className="not-found__panel-dot" />
+              <span className="dot" />
             </div>
             <span className="not-found__panel-number">404</span>
             <div className="not-found__panel-foot">

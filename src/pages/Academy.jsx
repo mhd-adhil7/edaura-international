@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero'
 import AnimatedHeading from '../components/AnimatedHeading'
 import Reveal from '../components/Reveal'
 import Img from '../components/Img'
+import Mark from '../components/Mark'
 import CTASection from '../components/CTASection'
 import { Button } from '../components/Buttons'
 import {
@@ -21,7 +22,7 @@ export default function Academy() {
       <PageHero
         breadcrumb="Edaura Academy"
         eyebrow="Edaura Academy"
-        title={['Education that fits', <>around work and <span className="serif gold">life.</span></>]}
+        title={['Education that fits', <>around work and <Mark>life.</Mark></>]}
         lead={academyIntro}
         aside="Flexible online learning"
         meta={[
@@ -32,100 +33,104 @@ export default function Academy() {
         image="academy-professional"
         imageAlt="Professionals studying together with laptops and notes"
         imageTag="Flexible learning"
-        variant="catalogue"
+        variant="band"
       />
 
       <section className="page-section" aria-labelledby="academy-programs-title">
         <div className="container">
-          <div className="academy-catalogue__head">
-            <div>
+          <div className="section-head">
+            <div className="section-head__copy">
               <Reveal as="p" className="eyebrow">Our program portfolio</Reveal>
               <AnimatedHeading
                 as="h2"
                 id="academy-programs-title"
                 className="h-lg"
-                lines={['Our program', <>portfolio<span className="serif gold">.</span></>]}
+                lines={['Our program', <><Mark>portfolio.</Mark></>]}
               />
             </div>
-            <Reveal as="p" className="body-copy" delay={0.06}>
-              Five program types
+            <Reveal as="div" className="section-head__aside" delay={0.06}>
+              <p className="body-copy catalogue__count">Five program types</p>
             </Reveal>
           </div>
 
-          <div className="academy-catalogue__grid">
+          <ol className="catalogue">
             {academyPrograms.map((program, index) => (
-              <Reveal as="article" className="academy-program-card" key={program} delay={index * 0.04}>
-                <span className="academy-program-card__num">{String(index + 1).padStart(2, '0')}</span>
+              <Reveal as="li" className="catalogue__item" key={program} delay={index * 0.05}>
+                <span className="catalogue__num">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{program}</h3>
+                <span className="catalogue__rule" aria-hidden="true" />
               </Reveal>
             ))}
-          </div>
+          </ol>
 
-          <Reveal as="div" className="legal-note" delay={0.06} style={{ marginTop: '22px' }}>
+          <Reveal as="div" className="legal-note page-note" delay={0.06}>
             <ShieldAlert size={17} strokeWidth={1.5} aria-hidden="true" />
             <p>{academyDisclaimer}</p>
           </Reveal>
         </div>
       </section>
 
-      <section className="page-section page-section--surface" aria-labelledby="academy-credit-title">
-        <div className="container split split--media">
-          <div className="prose-block">
-            <Reveal as="p" className="eyebrow">UG PG and BTech credit transfer</Reveal>
-            <AnimatedHeading
-              as="h2"
-              id="academy-credit-title"
-              className="h-md"
-              lines={['Academic continuation', <>pathways<span className="serif gold">.</span></>]}
-            />
-            <Reveal as="p" className="body-copy" delay={0.06}>
-              {creditTransferDescription}
-            </Reveal>
-            <Reveal delay={0.1}>
-              <Button to="/credit-transfer" variant="ghost">
-                Explore Credit Transfer
-              </Button>
+      <section className="page-section page-section--band" aria-labelledby="academy-credit-title">
+        <div className="band band--ivory">
+          <div className="container split">
+            <div className="prose">
+              <Reveal as="p" className="eyebrow">UG PG and BTech credit transfer</Reveal>
+              <AnimatedHeading
+                as="h2"
+                id="academy-credit-title"
+                className="h-md"
+                lines={['Academic continuation', <><Mark>pathways.</Mark></>]}
+              />
+              <Reveal as="p" className="body-copy" delay={0.06}>
+                {creditTransferDescription}
+              </Reveal>
+              <Reveal delay={0.1}>
+                <Button to="/credit-transfer" variant="ghost">
+                  Explore Credit Transfer
+                </Button>
+              </Reveal>
+            </div>
+
+            <Reveal className="split__media media split__media--wide" delay={0.08} data-parallax data-reveal-clip>
+              <Img
+                name="campus-building"
+                alt="A modern university building on a landscaped campus"
+                sizes="(max-width: 1024px) 92vw, 44vw"
+              />
             </Reveal>
           </div>
-
-          <Reveal className="credit-intro__media" delay={0.08} data-parallax data-reveal-clip>
-            <Img
-              name="campus-building"
-              alt="A modern university building on a landscaped campus"
-              sizes="(max-width: 1024px) 92vw, 42vw"
-            />
-          </Reveal>
         </div>
       </section>
 
       <section className="page-section" aria-labelledby="academy-audience-title">
-        <div className="container academy-audience__grid">
-          <div className="prose-block">
+        <div className="container split split--media-left">
+          <div className="split__visual">
+            <Reveal className="split__media media" delay={0.08} data-parallax data-reveal-clip>
+              <Img
+                name="student-online"
+                alt="A student joining an online class from a laptop"
+                sizes="(max-width: 1024px) 92vw, 42vw"
+              />
+            </Reveal>
+          </div>
+          <div className="prose">
             <Reveal as="p" className="eyebrow">Built around different learners</Reveal>
             <AnimatedHeading
               as="h2"
               id="academy-audience-title"
               className="h-md"
-              lines={['Different', <>learners<span className="serif gold">.</span></>]}
+              lines={['Different', <><Mark>learners.</Mark></>]}
             />
             <Reveal as="p" className="body-copy" delay={0.06}>
               {academyAudience}
             </Reveal>
           </div>
-
-          <Reveal className="academy-audience__media" delay={0.08} data-parallax data-reveal-clip>
-            <Img
-              name="student-online"
-              alt="A student joining an online class from a laptop"
-              sizes="(max-width: 1024px) 92vw, 38vw"
-            />
-          </Reveal>
         </div>
       </section>
 
       <CTASection
         eyebrow="Edaura Academy"
-        title={['Education that fits', <>around work and <span className="serif gold">life.</span></>]}
+        title={['Education that fits', <>around work and <Mark>life.</Mark></>]}
         description={academyIntro}
         image="students-classroom"
         imageAlt="Students attending a lecture in a modern classroom"

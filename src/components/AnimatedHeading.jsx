@@ -3,7 +3,8 @@ import { gsap, prefersReducedMotion } from '../utils/motion'
 
 /**
  * Editorial heading with masked line reveals. Lines are supplied explicitly so
- * typography can be art-directed per breakpoint instead of relying on auto-wrap.
+ * typography can be art-directed instead of relying on auto-wrap. Highlighted
+ * words (<Mark>) draw their gold stroke once the lines are in place.
  */
 export default function AnimatedHeading({
   as = 'h2',
@@ -21,10 +22,11 @@ export default function AnimatedHeading({
     if (!element) return undefined
 
     const inner = element.querySelectorAll('.line-inner')
-    if (!inner.length) return undefined
+    const markDrawn = () => element.classList.add('is-drawn')
 
-    if (prefersReducedMotion()) {
+    if (!inner.length || prefersReducedMotion()) {
       gsap.set(inner, { clearProps: 'transform,opacity' })
+      markDrawn()
       return undefined
     }
 
@@ -41,22 +43,23 @@ export default function AnimatedHeading({
       window.cancelAnimationFrame(rafId)
       tween = gsap.fromTo(
         inner,
-        { yPercent: 105, opacity: 0 },
+        { yPercent: 108, opacity: 0 },
         {
           yPercent: 0,
           opacity: 1,
-          duration: 0.78,
+          duration: 0.9,
           ease: 'power3.out',
-          stagger: 0.06,
+          stagger: 0.08,
           delay,
           clearProps: 'transform,opacity',
+          onStart: markDrawn,
         },
       )
     }
 
     const checkPosition = () => {
       if (revealed) return
-      if (element.getBoundingClientRect().top <= window.innerHeight * 0.96) {
+      if (element.getBoundingClientRect().top <= window.innerHeight * 0.94) {
         reveal()
       }
     }
@@ -69,28 +72,26 @@ export default function AnimatedHeading({
       })
     }
 
-    if (trigger === 'load') {
+    if (trigger === 'load' || element.getBoundingClientRect().top <= window.innerHeight * 0.94) {
       reveal()
-      return () => tween?.kill()
+      return () => {
+        tween?.kill()
+        markDrawn()
+      }
     }
 
-    if (element.getBoundingClientRect().top <= window.innerHeight * 0.96) {
-      reveal()
-      return () => tween?.kill()
-    }
-
-    gsap.set(inner, { yPercent: 105, opacity: 0 })
+    gsap.set(inner, { yPercent: 108, opacity: 0 })
 
     observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight * 0.96) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight * 0.94) {
             reveal()
             break
           }
         }
       },
-      { threshold: 0.01, rootMargin: '0px 0px -16px 0px' },
+      { threshold: 0.01, rootMargin: '0px 0px -24px 0px' },
     )
     observer.observe(element)
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -101,12 +102,13 @@ export default function AnimatedHeading({
       window.cancelAnimationFrame(rafId)
       tween?.kill()
       gsap.set(inner, { clearProps: 'transform,opacity' })
+      markDrawn()
     }
   }, [trigger, delay])
 
   return createElement(
     as,
-    { ref, className: className || undefined, id, ...rest },
+    { ref, className: className || undefined, id, 'data-draw': '', ...rest },
     lines.map((line, index) => (
       <span className="line-mask" key={index}>
         <span className="line-inner">

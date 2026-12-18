@@ -1,6 +1,7 @@
 import AnimatedHeading from '../AnimatedHeading'
 import { LinkArrow } from '../Buttons'
 import Img from '../Img'
+import Mark from '../Mark'
 import Reveal from '../Reveal'
 
 export default function AboutIntro() {
@@ -9,11 +10,11 @@ export default function AboutIntro() {
       <div className="container about-intro__grid">
         <div className="about-intro__media">
           <span className="about-intro__frame" aria-hidden="true" />
-          <Reveal className="about-intro__img about-intro__img--main" data-reveal-clip>
+          <Reveal className="about-intro__img media" data-reveal-clip data-parallax>
             <Img
               name="about-consultation"
               alt="An education counsellor speaking with a student"
-              sizes="(max-width: 900px) 88vw, 40vw"
+              sizes="(max-width: 900px) 88vw, 42vw"
             />
           </Reveal>
           <Reveal className="about-intro__seal" delay={0.14}>
@@ -31,7 +32,7 @@ export default function AboutIntro() {
             lines={[
               <>One Group.</>,
               <>
-                A World of <span className="serif gold">Opportunities.</span>
+                A World of <Mark>Opportunities.</Mark>
               </>,
             ]}
           />

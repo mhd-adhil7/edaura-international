@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { CheckCircle2, X } from 'lucide-react'
 import { Button } from './Buttons'
+import Mark from './Mark'
 import { interestOptions } from '../data/site'
 import { useContactModal } from '../context/ContactModalContext'
 import { useLenis } from '../hooks/useSmoothScroll'
@@ -198,7 +199,7 @@ export default function ContactModal() {
           <div className="contact-modal__copy">
             <p className="contact-modal__eyebrow">Get in touch</p>
             <h2 id="contact-modal-title" className="contact-modal__title">
-              Contact <span className="serif gold">EdAura</span>
+              Contact <Mark>EdAura</Mark>
             </h2>
             <p className="contact-modal__desc">
               Have a question or need assistance? Get in touch with our team.
